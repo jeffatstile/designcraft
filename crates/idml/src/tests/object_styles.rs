@@ -426,3 +426,11 @@ fn a_style_with_legacy_all_corner_attributes_keeps_its_corners() {
     let c = style.corners.expect("the legacy corners").corners;
     assert!(c.iter().all(|c| c.shape == CornerShape::Rounded && c.size == 9.0), "{c:?}");
 }
+
+#[test]
+fn of_two_object_styles_with_one_id_frames_take_the_later() {
+    let styles = r#"<ObjectStyle Self="ObjectStyle/Twice" Name="Twice" StrokeWeight="3"/>
+        <ObjectStyle Self="ObjectStyle/Twice" Name="Twice" StrokeWeight="7"/>"#;
+    let d = fixture(styles, &[(r#"AppliedObjectStyle="ObjectStyle/Twice""#, "")]);
+    assert_eq!(d.spreads[0].items[0].stroke.weight, 7.0);
+}
